@@ -56,6 +56,7 @@ conda env create -f environment-mvula-enduser.yml
 conda activate mvula-enduser
 pip install -e ".[dev,data,ort]"
 pip install -r requirements_streamlit.txt
+# optional lightweight overlap: pip install -r requirements.txt  (CHPC stacks use conda YAMLs)
 python run_mvula.py info
 python run_mvula.py bench
 python run_mvula.py dashboard

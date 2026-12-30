@@ -14,8 +14,8 @@ def test_write_eval_regridded_netcdf_preserves_step_differences(monkeypatch, tmp
     lat = np.array([-1.0, 0.0, 1.0], dtype=np.float32)
     lon = np.array([0.0, 1.0], dtype=np.float32)
 
-    def fake_regrid(fields, *, variables, cache_root=None, domain="africa"):
-        del cache_root, domain
+    def fake_regrid(fields, *, variables, cache_root=None, domain="africa", bridge=None):
+        del cache_root, domain, bridge
         out = {}
         for eval_name in variables:
             for model_name, alias in (("2t", "t2m"), ("tp", "tp"), ("10u", "u10"), ("10v", "v10")):
